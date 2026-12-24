@@ -2,6 +2,7 @@
 
 __version__ = "1.2.0"
 
+from ._musa_compat import install_musa_fp64_shims
 from .adjoints import AutoDiffAdjoint, BacksolveAdjoint, JointBacksolveAdjoint
 from .interface import register_method, solve_ivp
 from .problems import InitialValueProblem
@@ -20,3 +21,5 @@ register_method("bosh3", Bosh3)
 register_method("heun", Heun)
 register_method("dopri5", Dopri5)
 register_method("tsit5", Tsit5)
+
+install_musa_fp64_shims()

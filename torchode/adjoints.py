@@ -218,6 +218,9 @@ class AutoDiffAdjoint(nn.Module):
             if device.type == "cuda":
                 continue_iterating_done = torch.cuda.Event()
                 continue_iterating_done.record(torch.cuda.current_stream(device))
+            elif device.type == "musa" and hasattr(torch, "musa"):
+                continue_iterating_done = torch.musa.Event()
+                continue_iterating_done.record(torch.musa.current_stream(device))
             else:
                 continue_iterating_done = None
 

@@ -83,9 +83,16 @@ def test_interpolation_ends_with_slope_of_dynamics(method_class):
     torch.testing.assert_close(slope, -(result.y[0] ** 2), atol=1e-6, rtol=0.0)
 
 
-@pytest.mark.parametrize(
-    "device", ["cpu"] + (["cuda"] if torch.cuda.is_available() else [])
-)
+def _available_devices() -> list[str]:
+    devices = ["cpu"]
+    if hasattr(torch, "musa") and torch.musa.is_available():
+        devices.append("musa")
+    if torch.cuda.is_available():
+        devices.append("cuda")
+    return devices
+
+
+@pytest.mark.parametrize("device", _available_devices())
 @pytest.mark.parametrize("method_class", STEP_METHODS)
 def test_observed_order_matches_convergence_order(method_class, device):
     y0 = torch.tensor([[1.0], [2.0]], dtype=torch.float64, device=device)
